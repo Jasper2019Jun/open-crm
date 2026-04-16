@@ -1,21 +1,26 @@
 <template>
   <div class="login-container">
     <div class="login-box">
-      <div class="login-title">Open CRM 系统</div>
+      <div class="login-header">
+        <div class="login-title">Open CRM 系统</div>
+        <div class="login-subtitle">专业客户关系管理平台</div>
+      </div>
       <a-form
         ref="loginFormRef"
         :model="loginForm"
         :rules="loginRules"
         @finish="handleLogin"
+        class="login-form"
       >
         <a-form-item name="username">
           <a-input
             v-model:value="loginForm.username"
             size="large"
             placeholder="请输入用户名"
+            autocomplete="off"
           >
             <template #prefix>
-              <UserOutlined style="color: rgba(0, 0, 0, 0.45)" />
+              <UserOutlined style="color: #3498db" />
             </template>
           </a-input>
         </a-form-item>
@@ -25,9 +30,10 @@
             size="large"
             placeholder="请输入密码"
             @pressEnter="handleLogin"
+            autocomplete="current-password"
           >
             <template #prefix>
-              <LockOutlined style="color: rgba(0, 0, 0, 0.45)" />
+              <LockOutlined style="color: #3498db" />
             </template>
           </a-input-password>
         </a-form-item>
@@ -38,12 +44,15 @@
             size="large"
             :loading="loading"
             block
+            class="login-button"
           >
             登录
           </a-button>
         </a-form-item>
-        <div style="text-align: center; color: #999; font-size: 12px;">
-          提示：默认账号 admin / admin123
+        <div class="login-footer">
+          <div class="login-tip">
+            提示：默认账号 admin / admin123
+          </div>
         </div>
       </a-form>
     </div>
@@ -87,3 +96,82 @@ const handleLogin = async () => {
   }
 }
 </script>
+
+<style scoped>
+.login-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.login-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 8px;
+}
+
+.login-subtitle {
+  font-size: 14px;
+  color: #666;
+}
+
+.login-form {
+  margin-bottom: 20px;
+}
+
+.login-button {
+  height: 48px;
+  font-size: 16px;
+  font-weight: 600;
+  background: #3498db !important;
+  border-color: #3498db !important;
+}
+
+.login-button:hover {
+  background: #2980b9 !important;
+  border-color: #2980b9 !important;
+}
+
+.login-footer {
+  margin-top: 24px;
+  text-align: center;
+}
+
+.login-tip {
+  font-size: 12px;
+  color: #999;
+  line-height: 1.5;
+}
+
+:deep(.ant-input-affix-wrapper) {
+  height: 48px;
+  border-radius: 8px;
+  border: 1px solid #e8e8e8;
+  transition: all 0.3s;
+}
+
+:deep(.ant-input-affix-wrapper:hover) {
+  border-color: #3498db;
+  box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+}
+
+:deep(.ant-input-affix-wrapper:focus-within) {
+  border-color: #3498db;
+  box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+}
+
+:deep(.ant-input) {
+  font-size: 14px;
+  color: #333;
+}
+
+:deep(.ant-form-item) {
+  margin-bottom: 20px;
+}
+
+:deep(.ant-form-item-explain-error) {
+  font-size: 12px;
+  color: #ff4d4f;
+  margin-top: 6px;
+}
+</style>
