@@ -13,17 +13,23 @@
             v-model:value="loginForm.username"
             size="large"
             placeholder="请输入用户名"
-            :prefix="userIcon"
-          />
+          >
+            <template #prefix>
+              <UserOutlined style="color: rgba(0, 0, 0, 0.45)" />
+            </template>
+          </a-input>
         </a-form-item>
         <a-form-item name="password">
           <a-input-password
             v-model:value="loginForm.password"
             size="large"
             placeholder="请输入密码"
-            :prefix="lockIcon"
             @pressEnter="handleLogin"
-          />
+          >
+            <template #prefix>
+              <LockOutlined style="color: rgba(0, 0, 0, 0.45)" />
+            </template>
+          </a-input-password>
         </a-form-item>
         <a-form-item>
           <a-button
@@ -56,8 +62,6 @@ const userStore = useUserStore()
 
 const loginFormRef = ref(null)
 const loading = ref(false)
-const userIcon = () => <UserOutlined />
-const lockIcon = () => <LockOutlined />
 
 const loginForm = reactive({
   username: '',
