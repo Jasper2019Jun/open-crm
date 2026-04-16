@@ -20,7 +20,7 @@
             autocomplete="off"
           >
             <template #prefix>
-              <UserOutlined style="color: #3498db" />
+              <UserOutlined style="color: #3182ce" />
             </template>
           </a-input>
         </a-form-item>
@@ -33,7 +33,7 @@
             autocomplete="current-password"
           >
             <template #prefix>
-              <LockOutlined style="color: #3498db" />
+              <LockOutlined style="color: #3182ce" />
             </template>
           </a-input-password>
         </a-form-item>
@@ -106,7 +106,7 @@ const handleLogin = async () => {
 .login-title {
   font-size: 28px;
   font-weight: 700;
-  color: #2c3e50;
+  color: #1e3c72;
   margin-bottom: 8px;
 }
 
@@ -123,13 +123,13 @@ const handleLogin = async () => {
   height: 48px;
   font-size: 16px;
   font-weight: 600;
-  background: #3498db !important;
-  border-color: #3498db !important;
+  background: #3182ce !important;
+  border-color: #3182ce !important;
 }
 
 .login-button:hover {
-  background: #2980b9 !important;
-  border-color: #2980b9 !important;
+  background: #2c5282 !important;
+  border-color: #2c5282 !important;
 }
 
 .login-footer {
@@ -151,13 +151,13 @@ const handleLogin = async () => {
 }
 
 :deep(.ant-input-affix-wrapper:hover) {
-  border-color: #3498db;
-  box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+  border-color: #3182ce;
+  box-shadow: 0 0 0 2px rgba(49, 130, 206, 0.2);
 }
 
 :deep(.ant-input-affix-wrapper:focus-within) {
-  border-color: #3498db;
-  box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+  border-color: #3182ce;
+  box-shadow: 0 0 0 2px rgba(49, 130, 206, 0.2);
 }
 
 :deep(.ant-input) {
