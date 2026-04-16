@@ -26,38 +26,33 @@ request.interceptors.response.use(
   response => {
     const res = response.data
     if (res.code !== 200) {
-      message.error(res.message || '请求失败')
-      if (res.code === 401) {
-        router.push('/login')
-      }
       return Promise.reject(new Error(res.message || '请求失败'))
     }
     return res
   },
   error => {
     console.error('Response error:', error)
+    let errorMessage = '网络连接失败，请检查网络'
     if (error.response) {
       switch (error.response.status) {
         case 401:
-          message.error('登录已过期，请重新登录')
+          errorMessage = '登录已过期，请重新登录'
           router.push('/login')
           break
         case 403:
-          message.error('没有权限访问')
+          errorMessage = '没有权限访问'
           break
         case 404:
-          message.error('请求的资源不存在')
+          errorMessage = '请求的资源不存在'
           break
         case 500:
-          message.error('服务器内部错误')
+          errorMessage = '服务器内部错误'
           break
         default:
-          message.error(error.message || '请求失败')
+          errorMessage = error.message || '请求失败'
       }
-    } else {
-      message.error('网络连接失败，请检查网络')
     }
-    return Promise.reject(error)
+    return Promise.reject(new Error(errorMessage))
   }
 )
 

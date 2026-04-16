@@ -43,12 +43,20 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
             throw new RuntimeException("用户已被禁用");
         }
         
+        String inputPassword = loginDTO.getPassword();
+        String storedPassword = user.getPassword();
         boolean passwordMatch = false;
-        try {
-            passwordMatch = BCrypt.checkpw(loginDTO.getPassword(), user.getPassword());
-        } catch (Exception e) {
-            passwordMatch = loginDTO.getPassword().equals(user.getPassword());
+        
+        if (storedPassword.startsWith("$2")) {
+            try {
+                passwordMatch = BCrypt.checkpw(inputPassword, storedPassword);
+            } catch (Exception e) {
+                passwordMatch = inputPassword.equals(storedPassword);
+            }
+        } else {
+            passwordMatch = inputPassword.equals(storedPassword);
         }
+        
         if (!passwordMatch) {
             throw new RuntimeException("密码错误");
         }
